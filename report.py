@@ -11,7 +11,7 @@ matching exactly the deliverables requested:
 """
 import json
 from collections import Counter, defaultdict
-from db import get_conn
+from db import get_conn, get_formatting_summary, get_merge_summary
 from logging_setup import get_logger
 
 log = get_logger("report")
@@ -24,13 +24,12 @@ def run():
 
     groups = conn.execute("SELECT * FROM duplicate_groups").fetchall()
     by_criterion = Counter(g["criterion"] for g in groups)
-    by_recommendation = Counter(g["recommendation"] for g in groups)
-    merge_ready = [g for g in groups if g["recommendation"] == "merge"]
+    merge_summary = get_merge_summary(conn)  # single source of truth - matches merge_review.csv exactly
+    merge_ready = [g for g in groups if g["recommendation"] == "merge" and not g["reviewed"]]
     manual_review = [g for g in groups if g["recommendation"] == "manual_review"]
 
     fmt = conn.execute("SELECT * FROM formatting_issues").fetchall()
-    fmt_safe = [f for f in fmt if f["safe_to_apply"]]
-    fmt_manual = [f for f in fmt if not f["safe_to_apply"]]
+    fmt_summary = get_formatting_summary(conn)  # single source of truth - matches formatting_review.csv exactly
     fmt_by_type = Counter()
     for f in fmt:
         for t in f["issue_type"].split(","):
@@ -52,7 +51,8 @@ def run():
         "duplicates": {
             "total_candidate_groups": len(groups),
             "by_criterion": dict(by_criterion),
-            "recommended_for_merge_alta_confidence": len(merge_ready),
+            "recommended_for_merge_alta_confidence": merge_summary["pending_merge"],
+            "already_merged_or_reviewed": merge_summary["already_reviewed"],
             "sent_to_manual_review": len(manual_review),
             "contacts_skipped_low_confidence": contacts_skipped_low_confidence,
             "merge_candidates": [
@@ -85,9 +85,10 @@ def run():
             ),
         },
         "formatting": {
-            "total_issues_found": len(fmt),
-            "auto_applicable_safe_fixes": len(fmt_safe),
-            "held_for_manual_review": len(fmt_manual),
+            "total_issues_found": fmt_summary["total"],
+            "auto_applicable_safe_fixes": fmt_summary["pending_safe_auto_apply"],
+            "already_applied": fmt_summary["already_applied"],
+            "held_for_manual_review": fmt_summary["held_for_manual_review"],
             "by_issue_type": dict(fmt_by_type),
         },
         "data_quality": {
@@ -122,7 +123,8 @@ def run():
     md.append(f"**Total contacts analyzed:** {total_contacts}\n")
     md.append("## Duplicates\n")
     md.append(f"- Candidate groups found: {len(groups)}")
-    md.append(f"- Recommended for merge (Alta confidence, >=95%): {len(merge_ready)}")
+    md.append(f"- Recommended for merge (Alta confidence, >=95%): {merge_summary['pending_merge']}")
+    md.append(f"- Already merged/reviewed previously: {merge_summary['already_reviewed']}")
     md.append(f"- Sent to manual review: {len(manual_review)}")
     md.append(f"- Contacts skipped from auto-merge due to insufficient confidence "
               f"(<95%): {contacts_skipped_low_confidence}")
@@ -130,9 +132,11 @@ def run():
         md.append(f"  - {crit}: {n}")
     md.append("")
     md.append("## Formatting\n")
-    md.append(f"- Total issues found: {len(fmt)}")
-    md.append(f"- Safe to auto-apply: {len(fmt_safe)}")
-    md.append(f"- Held for manual review: {len(fmt_manual)}")
+    md.append(f"- Total issues found: {fmt_summary['total']}")
+    md.append(f"- Safe to auto-apply (pending, matches formatting_review.csv): "
+              f"{fmt_summary['pending_safe_auto_apply']}")
+    md.append(f"- Already applied previously: {fmt_summary['already_applied']}")
+    md.append(f"- Held for manual review: {fmt_summary['held_for_manual_review']}")
     for t, n in fmt_by_type.items():
         md.append(f"  - {t}: {n}")
     md.append("")
@@ -149,11 +153,14 @@ def run():
 
     log.info("Wrote report.json and report.md")
     log.info(f"Total contacts analyzed: {total_contacts}")
-    log.info(f"Duplicate groups: {len(groups)} ({len(merge_ready)} merge-ready, {len(manual_review)} manual review)")
+    log.info(f"Duplicate groups: {len(groups)} ({merge_summary['pending_merge']} merge-ready, "
+             f"{len(manual_review)} manual review, {merge_summary['already_reviewed']} already reviewed)")
     log.info(f"Contacts skipped from auto-merge due to insufficient confidence (<95%): "
              f"{contacts_skipped_low_confidence}")
-    log.info(f"Formatting issues: {len(fmt)} ({len(fmt_safe)} auto-applicable, "
-             f"{len(fmt_manual)} held for manual review)")
+    log.info(f"Formatting issues: {fmt_summary['total']} "
+             f"({fmt_summary['pending_safe_auto_apply']} auto-applicable pending, "
+             f"{fmt_summary['already_applied']} already applied, "
+             f"{fmt_summary['held_for_manual_review']} held for manual review)")
     log.info(f"Data quality issues: {len(quality)}")
 
     conn.close()

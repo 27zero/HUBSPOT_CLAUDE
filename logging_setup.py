@@ -15,6 +15,11 @@ def get_logger(name):
         return logger
 
     logger.setLevel(logging.INFO)
+    logger.propagate = False  # BUG FIX: without this, messages also bubble up to
+    # the root logger; if any dependency ever calls logging.basicConfig() (adding
+    # a handler to root), every log line would print twice. Harmless today, but
+    # a well-known logging footgun worth closing off given this pipeline runs
+    # unattended for long periods.
 
     fmt = logging.Formatter(
         "%(asctime)s | %(levelname)-7s | %(name)s | %(message)s",
