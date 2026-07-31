@@ -1,0 +1,9 @@
+.env
+*.env
+venv/
+__pycache__/
+hubspot_dq.db
+pipeline.log
+*.csv
+report.json
+report.md
