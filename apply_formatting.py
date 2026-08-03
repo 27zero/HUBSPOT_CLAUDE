@@ -8,6 +8,7 @@ Usage:
   # human opens formatting_review.csv, deletes any rows they don't want applied
   python apply_formatting.py --approved formatting_review.csv --confirm
 """
+
 import csv
 import argparse
 import os
@@ -25,15 +26,27 @@ def export_review_csv(path="formatting_review.csv"):
     if os.path.exists(path):
         backup_path = path + ".bak"
         shutil.copy2(path, backup_path)
-        print(f"NOTE: {path} already existed (possibly with your review edits) - "
-              f"backed it up to {backup_path} before overwriting.")
+        print(
+            f"NOTE: {path} already existed (possibly with your review edits) - "
+            f"backed it up to {backup_path} before overwriting."
+        )
 
     with open(path, "w", newline="") as f:
         w = csv.writer(f)
-        w.writerow(["issue_id", "contact_id", "field", "old_value", "new_value", "issue_type"])
+        w.writerow(
+            ["issue_id", "contact_id", "field", "old_value", "new_value", "issue_type"]
+        )
         for r in rows:
-            w.writerow([r["issue_id"], r["contact_id"], r["field"], r["old_value"],
-                        r["new_value"], r["issue_type"]])
+            w.writerow(
+                [
+                    r["issue_id"],
+                    r["contact_id"],
+                    r["field"],
+                    r["old_value"],
+                    r["new_value"],
+                    r["issue_type"],
+                ]
+            )
     print(f"Exported {len(rows)} safe formatting fixes to {path}.")
     print("Review it, delete any rows you do NOT want applied, then run:")
     print(f"  python apply_formatting.py --approved {path} --confirm")
@@ -55,11 +68,15 @@ def apply(approved_csv, confirm=False):
     applied = 0
     failed = 0
     for issue_id in approved_ids:
-        row = conn.execute("SELECT * FROM formatting_issues WHERE issue_id=?", (issue_id,)).fetchone()
+        row = conn.execute(
+            "SELECT * FROM formatting_issues WHERE issue_id=?", (issue_id,)
+        ).fetchone()
         if row is None or row["applied"]:
             continue
-        print(f"  contact {row['contact_id']}: {row['field']} "
-              f"{row['old_value']!r} -> {row['new_value']!r}")
+        print(
+            f"  contact {row['contact_id']}: {row['field']} "
+            f"{row['old_value']!r} -> {row['new_value']!r}"
+        )
         if confirm:
             # BUG FIX: each write is now individually try/excepted AND committed
             # immediately. The old version had a single conn.commit() after the
@@ -72,27 +89,46 @@ def apply(approved_csv, confirm=False):
             # crash-safe and resumable: a re-run only touches what wasn't
             # already marked applied.
             try:
-                client.update_contact(row["contact_id"], {row["field"]: row["new_value"]})
-                conn.execute("UPDATE formatting_issues SET applied=1 WHERE issue_id=?", (issue_id,))
+                # client.update_contact(row["contact_id"], {row["field"]: row["new_value"]})
+                response = client.update_contact(
+                    row["contact_id"], {row["field"]: row["new_value"]}
+                )
+
+                print("    HubSpot response:")
+                print(response)
+                conn.execute(
+                    "UPDATE formatting_issues SET applied=1 WHERE issue_id=?",
+                    (issue_id,),
+                )
                 conn.commit()
                 applied += 1
             except Exception as e:
                 failed += 1
-                print(f"    FAILED to apply issue_id={issue_id} (contact {row['contact_id']}): {e}")
-                print(f"    Left as pending - will be retried on the next --confirm run.")
+                print(
+                    f"    FAILED to apply issue_id={issue_id} (contact {row['contact_id']}): {e}"
+                )
+                print(
+                    f"    Left as pending - will be retried on the next --confirm run."
+                )
         else:
             applied += 1
 
-    print(f"{'Applied' if confirm else 'Would apply'} {applied} formatting fixes."
-          + (f" {failed} failed and were left pending for retry." if failed else ""))
+    print(
+        f"{'Applied' if confirm else 'Would apply'} {applied} formatting fixes."
+        + (f" {failed} failed and were left pending for retry." if failed else "")
+    )
     conn.close()
 
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
-    p.add_argument("--export-only", action="store_true", help="just write the review CSV")
+    p.add_argument(
+        "--export-only", action="store_true", help="just write the review CSV"
+    )
     p.add_argument("--approved", help="path to human-approved CSV (from export step)")
-    p.add_argument("--confirm", action="store_true", help="actually write changes to HubSpot")
+    p.add_argument(
+        "--confirm", action="store_true", help="actually write changes to HubSpot"
+    )
     args = p.parse_args()
 
     if args.export_only or not args.approved:

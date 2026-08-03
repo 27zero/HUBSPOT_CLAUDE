@@ -4,12 +4,14 @@ Requires: HUBSPOT_TOKEN environment variable (Private App access token with
 crm.objects.contacts.read/write, crm.objects.companies.read,
 crm.objects.deals.read, crm.objects.tickets.read scopes).
 """
+
 import os
 import time
 import requests
 
 try:
     from dotenv import load_dotenv
+
     load_dotenv()  # silently loads a local .env file if present, no-op otherwise
 except ImportError:
     pass
@@ -27,10 +29,12 @@ class HubSpotClient:
                 "`export HUBSPOT_TOKEN=pat-...` before starting the pipeline."
             )
         self.session = requests.Session()
-        self.session.headers.update({
-            "Authorization": f"Bearer {self.token}",
-            "Content-Type": "application/json",
-        })
+        self.session.headers.update(
+            {
+                "Authorization": f"Bearer {self.token}",
+                "Content-Type": "application/json",
+            }
+        )
         self.max_retries = max_retries
         self.timeout = timeout
 
@@ -44,25 +48,31 @@ class HubSpotClient:
             except requests.exceptions.RequestException as e:
                 if attempt >= self.max_retries:
                     raise
-                sleep_s = min(2 ** attempt, 60)
-                print(f"  [network error: {e}] retrying in {sleep_s}s (attempt {attempt})")
+                sleep_s = min(2**attempt, 60)
+                print(
+                    f"  [network error: {e}] retrying in {sleep_s}s (attempt {attempt})"
+                )
                 time.sleep(sleep_s)
                 continue
 
             if resp.status_code == 429:
                 # Rate limited - respect Retry-After if present
-                retry_after = int(resp.headers.get("Retry-After", 2 ** attempt))
+                retry_after = int(resp.headers.get("Retry-After", 2**attempt))
                 if attempt >= self.max_retries:
                     resp.raise_for_status()
-                print(f"  [429 rate limited] sleeping {retry_after}s (attempt {attempt})")
+                print(
+                    f"  [429 rate limited] sleeping {retry_after}s (attempt {attempt})"
+                )
                 time.sleep(retry_after)
                 continue
 
             if resp.status_code >= 500:
                 if attempt >= self.max_retries:
                     resp.raise_for_status()
-                sleep_s = min(2 ** attempt, 60)
-                print(f"  [{resp.status_code} server error] retrying in {sleep_s}s (attempt {attempt})")
+                sleep_s = min(2**attempt, 60)
+                print(
+                    f"  [{resp.status_code} server error] retrying in {sleep_s}s (attempt {attempt})"
+                )
                 time.sleep(sleep_s)
                 continue
 
@@ -96,13 +106,33 @@ class HubSpotClient:
     def get_associations(self, contact_id, to_object_type):
         """to_object_type: 'deals' | 'tickets' | 'companies' | 'notes'"""
         resp = self._request(
-            "GET", f"/crm/v3/objects/contacts/{contact_id}/associations/{to_object_type}"
+            "GET",
+            f"/crm/v3/objects/contacts/{contact_id}/associations/{to_object_type}",
         )
         return resp.json().get("results", [])
 
     def update_contact(self, contact_id, properties):
         body = {"properties": properties}
-        resp = self._request("PATCH", f"/crm/v3/objects/contacts/{contact_id}", json=body)
+
+        print(f"\nPATCH contact {contact_id}")
+        print(body)
+
+        resp = self._request(
+            "PATCH", f"/crm/v3/objects/contacts/{contact_id}", json=body
+        )
+
+        data = resp.json()
+
+        print("HubSpot returned:")
+        print(data)
+        return data
+
+
+    def get_contact(self, contact_id, properties=None):
+        params = {}
+        if properties:
+            params["properties"] = ",".join(properties)
+        resp = self._request("GET", f"/crm/v3/objects/contacts/{contact_id}", params=params)
         return resp.json()
 
     def merge_contacts(self, primary_id, id_to_merge):
