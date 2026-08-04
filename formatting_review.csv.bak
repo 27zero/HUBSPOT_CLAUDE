@@ -1,0 +1,262 @@
+issue_id,contact_id,field,old_value,new_value,issue_type
+1047,14146,lastname,Sanders-McMurtry,Sanders-Mcmurtry,mixed_bad_case
+1065,18105,lastname,Carney-DeBord,Carney-Debord,mixed_bad_case
+1068,19304,lastname,LOYOLA,Loyola,all_caps
+1070,80906,firstname,john mario,John Mario,all_lowercase
+1071,80906,lastname,carmona david,Carmona David,all_lowercase
+1072,82058,firstname,DIANA,Diana,all_caps
+1073,82058,lastname,WOOD,Wood,all_caps
+1076,113851,firstname,test,Test,all_lowercase
+1077,113851,lastname,test,Test,all_lowercase
+1078,121051,firstname,MIRIAM PATRICIA,Miriam Patricia,all_caps
+1079,121051,lastname,FARFAN DE LA CRUZ,Farfan de la Cruz,all_caps
+1080,121251,firstname,FELIX,Felix,all_caps
+1081,121251,lastname,QUISPE MAMANI,Quispe Mamani,all_caps
+1082,156751,lastname,conley,Conley,all_lowercase
+1083,188460,lastname,De Velasco  Aizpuru,De Velasco Aizpuru,double_spaces
+1084,193625,lastname,Erice  Jurecky,Erice Jurecky,double_spaces
+1085,198051,firstname,VICTOR JHAIRO,Victor Jhairo,all_caps
+1086,198051,lastname,RACCHUMI LECCA,Racchumi Lecca,all_caps
+1087,201351,firstname,VICENTE,Vicente,all_caps
+1088,201351,lastname,HERNANDEZ LUNA,Hernandez Luna,all_caps
+1089,201401,firstname,ENRIQUE,Enrique,all_caps
+1090,201401,lastname,SANCHEZ LARA,Sanchez Lara,all_caps
+1091,209513,firstname,RUDY,Rudy,all_caps
+1092,209513,lastname,CARRILLO,Carrillo,all_caps
+1093,209833,lastname,PUCE,Puce,all_caps
+1094,210003,firstname,karen,Karen,all_lowercase
+1095,211231,lastname,kranwinkel,Kranwinkel,all_lowercase
+1096,212084,lastname,ESPARZA,Esparza,all_caps
+1097,212481,firstname,HUMBERTO,Humberto,all_caps
+1098,212481,lastname,LLEMPEN CORONEL,Llempen Coronel,all_caps
+1099,212488,lastname,porter,Porter,all_lowercase
+1100,212941,lastname,avila,Avila,all_lowercase
+1101,213153,firstname,john,John,all_lowercase
+1102,213184,lastname,NIEVES,Nieves,all_caps
+1103,215464,firstname,oscar,Oscar,all_lowercase
+1104,215632,firstname,eladio salinas,Eladio Salinas,all_lowercase
+1105,215632,lastname,rosales,Rosales,all_lowercase
+1106,215780,firstname,JACKSON,Jackson,all_caps
+1107,215780,lastname,CUENCA,Cuenca,all_caps
+1108,215898,lastname,berroa,Berroa,all_lowercase
+1109,215984,firstname,JESUS,Jesus,all_caps
+1110,215984,lastname,HINOJOSA,Hinojosa,all_caps
+1111,216158,firstname,fidel,Fidel,all_lowercase
+1112,216158,lastname,gallegos barrientos,Gallegos Barrientos,all_lowercase
+1113,218201,firstname,VERÓNICA,Verónica,all_caps
+1114,218201,lastname,GARCÍA,García,all_caps
+1115,228651,firstname,MARIA CAROLINA,Maria Carolina,all_caps
+1116,228651,lastname,SERRANO,Serrano,all_caps
+1117,230901,firstname,ANDREA ESTEFANÍA,Andrea Estefanía,all_caps
+1118,230901,lastname,CARRILLO PALACIOS,Carrillo Palacios,all_caps
+1119,245901,firstname,JULIO,Julio,all_caps
+1120,245901,lastname,GEREDA,Gereda,all_caps
+1122,249001,firstname,saul javier,Saul Javier,all_lowercase
+1123,249001,lastname,peralta gomez,Peralta Gomez,all_lowercase
+1124,249601,firstname,ALMA YADIRA,Alma Yadira,all_caps
+1125,249601,lastname,GOMEZ MACIAS,Gomez Macias,all_caps
+1126,249651,firstname,MARIA ELENA,Maria Elena,all_caps
+1127,249651,lastname,MURGUIA,Murguia,all_caps
+1128,256001,firstname,maria elena,Maria Elena,all_lowercase
+1129,256001,lastname,narvaez,Narvaez,all_lowercase
+1130,257251,firstname,VERONICA JEANNETTE,Veronica Jeannette,all_caps
+1131,257251,lastname,JARA URRUTIA,Jara Urrutia,all_caps
+1132,258051,firstname,carla,Carla,all_lowercase
+1133,258051,lastname,beltran,Beltran,all_lowercase
+1134,258801,firstname,DASSALY MIRELLA,Dassaly Mirella,all_caps
+1135,258801,lastname,CCOYLLO RIVERA,Ccoyllo Rivera,all_caps
+1137,281951,firstname,JHOANNA HIDDEKER,Jhoanna Hiddeker,all_caps
+1138,281951,lastname,BRITO BAEZ,Brito Baez,all_caps
+1139,284151,lastname,ARAVENA,Aravena,all_caps
+1140,287001,firstname,ian,Ian,all_lowercase
+1141,287001,lastname,sznak,Sznak,all_lowercase
+1142,298051,firstname,JANET,Janet,all_caps
+1143,298051,lastname,MEJIA,Mejia,all_caps
+1144,298501,firstname,MARIO FEDERICO,Mario Federico,all_caps
+1145,298501,lastname,HERRERA MONTALVO,Herrera Montalvo,all_caps
+1146,299151,firstname,MONICA,Monica,all_caps
+1147,299151,lastname,LUNA,Luna,all_caps
+1148,299501,firstname,ALICIA,Alicia,all_caps
+1149,299501,lastname,OROZCO,Orozco,all_caps
+1150,303901,firstname,HERNAN WILMER,Hernan Wilmer,all_caps
+1151,303901,lastname,GARCIA BONILLA,Garcia Bonilla,all_caps
+1152,305301,firstname,kathleen,Kathleen,all_lowercase
+1153,316857,lastname,HENDRIX,Hendrix,all_caps
+1155,317401,lastname,Molina-McCarley,Molina-Mccarley,mixed_bad_case
+1156,317465,lastname,ONOPRIYENKO,Onopriyenko,all_caps
+1157,317801,lastname,DePietro-Covey,Depietro-Covey,mixed_bad_case
+1158,324201,firstname,JORGE IVAN,Jorge Ivan,all_caps
+1159,324201,lastname,PERALTA NELSON,Peralta Nelson,all_caps
+1161,335301,firstname,Constance ,Constance,leading_trailing_spaces
+1162,336601,firstname,PRISCILIANO,Prisciliano,all_caps
+1163,336601,lastname,QUINTANILLA,Quintanilla,all_caps
+1165,340851,firstname,nora,Nora,all_lowercase
+1166,340851,lastname,lawrence,Lawrence,all_lowercase
+1168,344151,firstname,test 5,Test 5,all_lowercase
+1169,344151,lastname,test 27zero calendar,Test 27zero Calendar,all_lowercase
+1170,347351,firstname,ARACELI,Araceli,all_caps
+1171,347351,lastname,GALVAN ANGELES,Galvan Angeles,all_caps
+1172,353901,firstname,MARIO RUBÉN,Mario Rubén,all_caps
+1173,353901,lastname,GUAMÁN FREIRE,Guamán Freire,all_caps
+1174,362401,firstname,JUAN MANUEL,Juan Manuel,all_caps
+1175,362401,lastname,AMBRIZ,Ambriz,all_caps
+1176,364001,firstname,jacob,Jacob,all_lowercase
+1177,364001,lastname,geisert,Geisert,all_lowercase
+1182,375201,lastname,palacios,Palacios,all_lowercase
+1184,378401,firstname,IRIS,Iris,all_caps
+1185,378401,lastname,GOMEZ,Gomez,all_caps
+1186,386451,firstname,Kaitlin ,Kaitlin,leading_trailing_spaces
+1187,386451,lastname,Wilcox ,Wilcox,leading_trailing_spaces
+1190,6426122169,firstname,YENNY ESPERANZA,Yenny Esperanza,all_caps
+1191,6426122169,lastname,MORENO SABOGAL,Moreno Sabogal,all_caps
+1192,6740370341,firstname,mary,Mary,all_lowercase
+1193,6740370341,lastname,stepanski,Stepanski,all_lowercase
+1197,6744379948,firstname,terence,Terence,all_lowercase
+1198,6744379948,lastname,ingram,Ingram,all_lowercase
+1199,7641541027,firstname,CHRISTINA,Christina,all_caps
+1200,7641541027,lastname,HOWELL,Howell,all_caps
+1201,7641706639,firstname,robert,Robert,all_lowercase
+1202,7641706639,lastname,walden,Walden,all_lowercase
+1203,7641790594,firstname,ruben,Ruben,all_lowercase
+1204,7641790594,lastname,hernandez,Hernandez,all_lowercase
+1206,7642640259,firstname,PANKAJ,Pankaj,all_caps
+1207,7642640259,lastname,MATHUR,Mathur,all_caps
+1208,8688638639,lastname,CCP,Ccp,all_caps
+1209,8933558173,firstname,MUBASHER NOMAN,Mubasher Noman,all_caps
+1210,8933558173,lastname,SYED,Syed,all_caps
+1211,8952198750,lastname,HUANG,Huang,all_caps
+1212,8954461452,lastname,DeLaCruz,Delacruz,mixed_bad_case
+1213,8954572343,firstname,SUDHA,Sudha,all_caps
+1214,8954572343,lastname,ANTANI,Antani,all_caps
+1215,8955691079,lastname,lacombe muriel,Lacombe Muriel,all_lowercase
+1216,8957244518,firstname,SYED NAVEED,Syed Naveed,all_caps
+1217,8957244518,lastname,KHURSHEED,Khursheed,all_caps
+1218,8957493855,firstname,jacob,Jacob,all_lowercase
+1219,8957493855,lastname,ebbett,Ebbett,all_lowercase
+1220,8957493864,firstname,ADA,Ada,all_caps
+1221,8957894060,lastname,Jessop-DeFreitas,Jessop-Defreitas,mixed_bad_case
+1222,8958195123,firstname,sameer kumar,Sameer Kumar,all_lowercase
+1224,11538298288,firstname,GUILLERMO,Guillermo,all_caps
+1225,11538298288,lastname,SANCHEZ HERNANDEZ,Sanchez Hernandez,all_caps
+1226,11637075496,firstname,SOR ELPIDIA,Sor Elpidia,all_caps
+1227,11637075496,lastname,GIL ZAPATA,Gil Zapata,all_caps
+1228,12533701730,firstname,IVONNE,Ivonne,all_caps
+1229,12533701730,lastname,CHUNGA RAMIREZ,Chunga Ramirez,all_caps
+1230,12582631209,firstname,ANGIE KATHERINE,Angie Katherine,all_caps
+1231,12582631209,lastname,ROJAS OVIEDO,Rojas Oviedo,all_caps
+1232,13681981070,lastname,figueroa,Figueroa,all_lowercase
+1233,13764052814,firstname,ivet,Ivet,all_lowercase
+1234,13764052814,lastname,VERGARA CIRO,Vergara Ciro,all_caps
+1236,14011888949,firstname,ADRIANA CAROLINA,Adriana Carolina,all_caps
+1237,14011888949,lastname,BALCÁZAR LARA,Balcázar Lara,all_caps
+1238,14830605730,firstname,GERMAN,German,all_caps
+1239,14830605730,lastname,LASSO,Lasso,all_caps
+1240,15759495457,firstname,ALEJANDRO,Alejandro,all_caps
+1241,15759495457,lastname,GIL VELEZ,Gil Velez,all_caps
+1242,20243148035,firstname,test,Test,all_lowercase
+1244,27931761593,lastname,URTUBIA,Urtubia,all_caps
+1245,28099503258,firstname,wanda,Wanda,all_lowercase
+1246,28099503258,lastname,rodriguez delgado,Rodriguez Delgado,all_lowercase
+1249,30069414692,firstname,MAYRA ALEJANDRA,Mayra Alejandra,all_caps
+1250,30069414692,lastname,BUSTILLOS PEÑA,Bustillos Peña,all_caps
+1251,30168821311,firstname,BETTY PASTORA,Betty Pastora,all_caps
+1252,30168821311,lastname,ALEJO,Alejo,all_caps
+1255,34362099209,lastname,DeFusco-Sullivan,Defusco-Sullivan,mixed_bad_case
+1256,34362099567,lastname,Beckwith-McManus,Beckwith-Mcmanus,mixed_bad_case
+1266,34362818397,lastname,VanZile-Tamsen,Vanzile-Tamsen,mixed_bad_case
+1273,34362937225,lastname,DeCapua-Rinck,Decapua-Rinck,mixed_bad_case
+1276,34362955356,lastname,roberts,Roberts,all_lowercase
+1278,34362993318,lastname,Hilton-MacFarlane,Hilton-Macfarlane,mixed_bad_case
+1279,34363015981,lastname,Harris-McCray,Harris-Mccray,mixed_bad_case
+1280,34363016986,lastname,Hosey-McGurk,Hosey-Mcgurk,mixed_bad_case
+1281,34363017078,lastname,DeHoogh-Kliewer,Dehoogh-Kliewer,mixed_bad_case
+1289,34363080757,lastname,Kim-McPherson,Kim-Mcpherson,mixed_bad_case
+1290,34363081734,firstname,wayne,Wayne,all_lowercase
+1291,34363082054,firstname,jodi,Jodi,all_lowercase
+1293,34363249822,lastname,VanDerZanden,Vanderzanden,mixed_bad_case
+1294,34363249974,lastname,Targino-VanBeber,Targino-Vanbeber,mixed_bad_case
+1295,34363251558,lastname,Herbert-McZeal,Herbert-Mczeal,mixed_bad_case
+1303,34364081217,lastname,Hunter-McKinney,Hunter-Mckinney,mixed_bad_case
+1304,34364081493,lastname,Kerr-McCurry,Kerr-Mccurry,mixed_bad_case
+1308,34364432995,lastname,sanders,Sanders,all_lowercase
+1315,34365975963,lastname,Walls-McKay,Walls-Mckay,mixed_bad_case
+1322,34366329345,firstname,tina,Tina,all_lowercase
+1329,34366359953,lastname,Zylman-TenHave,Zylman-Tenhave,mixed_bad_case
+1332,34366410138,lastname,Miller-McNeill,Miller-Mcneill,mixed_bad_case
+1341,34380913054,lastname,Stanley-McAulay,Stanley-Mcaulay,mixed_bad_case
+1345,34380979008,lastname,Cochran-McCall,Cochran-Mccall,mixed_bad_case
+1351,34381199653,lastname,Holcomb-McCoy,Holcomb-Mccoy,mixed_bad_case
+1354,34381201035,lastname,Pernell-McGee,Pernell-Mcgee,mixed_bad_case
+1362,34381792137,lastname,DeDomenico-Payne,Dedomenico-Payne,mixed_bad_case
+1372,34382121140,lastname,Neale-McFall,Neale-Mcfall,mixed_bad_case
+1376,34382183554,lastname,Zagari-LoPorto,Zagari-Loporto,mixed_bad_case
+1378,34382655888,lastname,Sharp-McHenry,Sharp-Mchenry,mixed_bad_case
+1379,34383086470,lastname,rice,Rice,all_lowercase
+1380,34383086904,lastname,Phifer-McGhee,Phifer-Mcghee,mixed_bad_case
+1385,34383415136,lastname,Brown-McClure,Brown-Mcclure,mixed_bad_case
+1389,34383986295,lastname,VanDeWeert,Vandeweert,mixed_bad_case
+1396,34384309076,lastname,LaLovic-Hand,Lalovic-Hand,mixed_bad_case
+1397,34384309374,lastname,andrews,Andrews,all_lowercase
+1399,34384341623,lastname,DeLaney-Fields,Delaney-Fields,mixed_bad_case
+1400,34384342373,lastname,DeLaCruz,Delacruz,mixed_bad_case
+1401,34384374967,lastname,Wold-McCormick,Wold-Mccormick,mixed_bad_case
+1403,34384375408,lastname,sallee,Sallee,all_lowercase
+1414,34384780328,lastname,Chapin-LaVigne,Chapin-Lavigne,mixed_bad_case
+1425,34385766777,lastname,Burr-McTier,Burr-Mctier,mixed_bad_case
+1429,34386344230,lastname,Rodriguez-McClellon,Rodriguez-Mcclellon,mixed_bad_case
+1433,34386371231,lastname,Eaves-McLennan,Eaves-Mclennan,mixed_bad_case
+1435,34386410045,firstname,NICOLE,Nicole,all_caps
+1436,34386410045,lastname,TANNER,Tanner,all_caps
+1437,34386429579,lastname,Imperato-McGinley,Imperato-Mcginley,mixed_bad_case
+1440,34386894178,lastname,Baldwin-DiMeo,Baldwin-Dimeo,mixed_bad_case
+1446,64769217917,firstname,mohamed,Mohamed,all_lowercase
+1447,64769217917,lastname,nouari,Nouari,all_lowercase
+1448,101230789238,firstname,joseph,Joseph,all_lowercase
+1449,101230789238,lastname,parisi,Parisi,all_lowercase
+1452,137330112316,firstname,jhone,Jhone,all_lowercase
+1453,137471622912,firstname,ANDREI SHOKIN,Andrei Shokin,all_caps
+1454,137474554806,firstname,siya kardas,Siya Kardas,all_lowercase
+1455,137489424734,firstname,sun ita,Sun Ita,all_lowercase
+1456,137489424734,lastname,devanda,Devanda,all_lowercase
+1457,137824837476,firstname,ewgweg,Ewgweg,all_lowercase
+1458,149872728951,firstname,shu aibu umar,Shu Aibu Umar,all_lowercase
+1459,150467056744,firstname,ew,Ew,all_lowercase
+1460,164165141322,lastname, Henthorn,Henthorn,leading_trailing_spaces
+1461,166294598400,lastname,palacios,Palacios,all_lowercase
+1462,171919757391,firstname,Keith ,Keith,leading_trailing_spaces
+1463,197523450765,firstname,Farnoosh ,Farnoosh,leading_trailing_spaces
+1465,198571421471,lastname,Maddox-McKenzie,Maddox-Mckenzie,mixed_bad_case
+1467,198580339464,lastname,Wilson-McCoy,Wilson-Mccoy,mixed_bad_case
+1498,208911923094,firstname,Francisco ,Francisco,leading_trailing_spaces
+1502,210592691042,firstname,TRUE,True,all_caps
+1503,213238939910,firstname,GDM,Gdm,all_caps
+1505,214423080061,firstname,IRINA,Irina,all_caps
+1506,214423080061,lastname,REYNOLDS,Reynolds,all_caps
+1507,214432359205,firstname,IRMA,Irma,all_caps
+1508,214432359205,lastname,CARLOS DE RAMIREZ,Carlos de Ramirez,all_caps
+1509,214437212728,firstname,JASON,Jason,all_caps
+1510,214437212728,lastname,PARSON,Parson,all_caps
+1511,214460539003,firstname,CHAELLE,Chaelle,all_caps
+1512,214460539003,lastname,OQUIN,Oquin,all_caps
+1516,219003735454,firstname,JESSICA,Jessica,all_caps
+1517,219003735454,lastname,BODAS,Bodas,all_caps
+1519,219014871671,firstname,NGOC TRUC,Ngoc Truc,all_caps
+1520,219014871671,lastname,HUYNH,Huynh,all_caps
+1521,222624808774,lastname,furcos,Furcos,all_lowercase
+1522,222625164298,firstname,fermin,Fermin,all_lowercase
+1523,222625164298,lastname,palacios,Palacios,all_lowercase
+1524,222627609148,lastname,palacios,Palacios,all_lowercase
+1525,222648278545,firstname,tata,Tata,all_lowercase
+1526,222648278545,lastname,ferrer,Ferrer,all_lowercase
+1527,222649002111,firstname,jueves,Jueves,all_lowercase
+1528,222649002111,lastname,palacios,Palacios,all_lowercase
+1529,222761696560,lastname,dele,Dele,all_lowercase
+1530,222761834063,lastname,pez,Pez,all_lowercase
+1531,222765264929,firstname,jurgen,Jurgen,all_lowercase
+1532,222765264929,lastname,palacios,Palacios,all_lowercase
+1533,222769226923,firstname,trespe,Trespe,all_lowercase
+1534,222769226923,lastname,palacios,Palacios,all_lowercase
+1535,223046823959,lastname,capacho jaimes test 27zero,Capacho Jaimes Test 27zero,all_lowercase
+1539,227431899059,firstname,José Antonio ,José Antonio,leading_trailing_spaces
+1542,234300197677,firstname,ilya,Ilya,all_lowercase
+1550,234305191566,lastname,Willie-LeBreton,Willie-Lebreton,mixed_bad_case

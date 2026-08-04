@@ -35,11 +35,14 @@ def main():
     if not results:
         print("Connected, but the portal returned 0 contacts. That's unusual - "
               "double check you're pointed at the right HubSpot account.")
-    else:
-        sample = results[0]
-        print("SUCCESS - connected to HubSpot.")
-        print(f"  Sample contact id: {sample['id']}")
-        print(f"  Sample properties: {sample.get('properties')}")
+        print("\nCan't verify associations-read scope without a sample contact, "
+              "but the connection itself works.")
+        return
+
+    sample = results[0]
+    print("SUCCESS - connected to HubSpot.")
+    print(f"  Sample contact id: {sample['id']}")
+    print(f"  Sample properties: {sample.get('properties')}")
 
     # Check write scope by attempting a harmless no-op-ish call pattern is risky
     # (we don't want to actually write during a check). Instead just confirm the

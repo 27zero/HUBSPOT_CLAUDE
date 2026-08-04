@@ -18,15 +18,24 @@ Usage:
 import csv
 import argparse
 import json
-from db import get_conn
+import os
+import shutil
+from db import get_conn, MERGE_PENDING_WHERE
 from hs_client import HubSpotClient
 
 
 def export_review_csv(path="merge_review.csv"):
     conn = get_conn()
     rows = conn.execute(
-        "SELECT * FROM duplicate_groups WHERE recommendation='merge' AND reviewed=0"
+        f"SELECT * FROM duplicate_groups WHERE {MERGE_PENDING_WHERE}"
     ).fetchall()
+
+    if os.path.exists(path):
+        backup_path = path + ".bak"
+        shutil.copy2(path, backup_path)
+        print(f"NOTE: {path} already existed (possibly with your review edits) - "
+              f"backed it up to {backup_path} before overwriting.")
+
     with open(path, "w", newline="") as f:
         w = csv.writer(f)
         w.writerow(["group_id", "criterion", "confidence_score", "contact_ids",
@@ -53,6 +62,7 @@ def apply(approved_csv, confirm=False):
     client = HubSpotClient() if confirm else None
 
     merged = 0
+    partial_failures = 0
     for group_id in approved_group_ids:
         row = conn.execute("SELECT * FROM duplicate_groups WHERE group_id=?", (group_id,)).fetchone()
         if row is None or row["reviewed"]:
@@ -63,14 +73,40 @@ def apply(approved_csv, confirm=False):
 
         print(f"  group {group_id}: primary={primary}, merging in {secondaries}")
         if confirm:
+            # BUG FIX: a group can have 2+ secondaries to merge into the same
+            # primary. The old code had no try/except around merge_contacts()
+            # and a single conn.commit() after the WHOLE loop - if the 2nd of
+            # 3 secondaries failed (e.g. already archived, transient API
+            # error), the exception crashed the entire batch AND the
+            # `reviewed=1` flag for every group merged so far (including
+            # THIS group's already-successful 1st secondary) was never
+            # committed, so a re-run would try to re-merge contacts that had
+            # already been merged in HubSpot. Now: each secondary is
+            # individually try/excepted, the group is only marked reviewed=1
+            # if ALL its secondaries succeeded, and we commit after every
+            # group so already-completed work is never lost on a crash.
+            group_ok = True
             for sec in secondaries:
-                client.merge_contacts(primary, sec)
-            conn.execute("UPDATE duplicate_groups SET reviewed=1 WHERE group_id=?", (group_id,))
-        merged += 1
+                try:
+                    client.merge_contacts(primary, sec)
+                except Exception as e:
+                    group_ok = False
+                    partial_failures += 1
+                    print(f"    FAILED to merge {sec} into {primary}: {e}")
+                    print(f"    Group {group_id} left as NOT reviewed - will be "
+                          f"retried on the next --confirm run. Any secondaries "
+                          f"already merged before this failure will safely no-op "
+                          f"or error harmlessly on retry (already archived).")
+            if group_ok:
+                conn.execute("UPDATE duplicate_groups SET reviewed=1 WHERE group_id=?", (group_id,))
+                merged += 1
+            conn.commit()
+        else:
+            merged += 1
 
-    if confirm:
-        conn.commit()
-    print(f"{'Merged' if confirm else 'Would merge'} {merged} group(s).")
+    print(f"{'Merged' if confirm else 'Would merge'} {merged} group(s)."
+          + (f" {partial_failures} secondary merge(s) failed and were left for retry."
+             if partial_failures else ""))
     conn.close()
 
 

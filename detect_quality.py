@@ -89,33 +89,74 @@ def run():
 
     conn.commit()
 
-    # Duplicate / near-duplicate company names (free-text variants like
-    # "Acme Inc" vs "Acme, Inc." vs "ACME INC")
     company_rows = conn.execute(
         "SELECT DISTINCT company FROM contacts WHERE company IS NOT NULL AND TRIM(company) != ''"
     ).fetchall()
     companies = [c["company"] for c in company_rows]
+
+    def normalize(s):
+        return re.sub(r"[^a-z0-9]", "", s.lower())
+
+    # Layer 1 (always runs, O(n), catches the vast majority of real-world
+    # cases correctly and cheaply): exact match after stripping
+    # case/punctuation - "ACME INC" / "acme, inc." / "Acme Inc" all normalize
+    # identically.
+    by_normalized = defaultdict(list)
+    for c in companies:
+        by_normalized[normalize(c)].append(c)
+
     seen = set()
     dup_company_groups = 0
-    for i, a in enumerate(companies):
-        if a in seen:
+    groups_by_norm = {}
+    for norm, variants in by_normalized.items():
+        if len(variants) > 1:
+            groups_by_norm[norm] = list(variants)
+            seen.update(variants)
+
+    # Layer 2 (fuzzy, for real word-form variants like "Inc" vs
+    # "Incorporated" that don't normalize identically): blocked by a 4-char
+    # normalized prefix to avoid the full O(n^2) cross product. Any block
+    # still too large to compare pairwise safely is skipped with a warning
+    # rather than left to run unbounded - layer 1 above still catches the
+    # cheap/common cases in oversized blocks regardless.
+    PREFIX_LEN = 4
+    MAX_BLOCK_FOR_FUZZY = 500
+    blocks = defaultdict(list)
+    for c in companies:
+        if c in seen:
+            continue  # already grouped by exact normalization above
+        norm = normalize(c)
+        blocks[norm[:PREFIX_LEN] if norm else ""].append(c)
+
+    skipped_blocks = 0
+    for key, block in blocks.items():
+        if len(block) > MAX_BLOCK_FOR_FUZZY:
+            skipped_blocks += 1
+            log.warning(f"  duplicate_company_name_variant: skipping fuzzy comparison "
+                        f"for prefix block {key!r} ({len(block)} companies > "
+                        f"{MAX_BLOCK_FOR_FUZZY} safety cap) - exact-match variants "
+                        f"were still caught above.")
             continue
-        group = [a]
-        for b in companies[i + 1:]:
-            if b in seen:
+        for i, a in enumerate(block):
+            if a in seen:
                 continue
-            norm_a = re.sub(r"[^a-z0-9]", "", a.lower())
-            norm_b = re.sub(r"[^a-z0-9]", "", b.lower())
-            if norm_a == norm_b or fuzz.ratio(a.lower(), b.lower()) >= FUZZY_COMPANY_THRESHOLD:
-                group.append(b)
-                seen.add(b)
-        if len(group) > 1:
-            dup_company_groups += 1
-            conn.execute(
-                "INSERT INTO quality_issues (contact_id, issue_type, details) VALUES (?,?,?)",
-                ("N/A", "duplicate_company_name_variant", " | ".join(group)),
-            )
-        seen.add(a)
+            group = [a]
+            for b in block[i + 1:]:
+                if b in seen:
+                    continue
+                if fuzz.ratio(a.lower(), b.lower()) >= FUZZY_COMPANY_THRESHOLD:
+                    group.append(b)
+                    seen.add(b)
+            if len(group) > 1:
+                groups_by_norm[f"fuzzy:{key}:{i}"] = group
+            seen.add(a)
+
+    for group in groups_by_norm.values():
+        dup_company_groups += 1
+        conn.execute(
+            "INSERT INTO quality_issues (contact_id, issue_type, details) VALUES (?,?,?)",
+            ("N/A", "duplicate_company_name_variant", " | ".join(group)),
+        )
     conn.commit()
 
     log.info("Quality validation complete over 100% of local dataset:")

@@ -48,10 +48,21 @@ def run(limit_pages=None, limit_contacts=None):
     conn = get_conn()
     ck = load_checkpoint(conn)
 
-    if ck["extraction_complete"] and not limit_pages and not limit_contacts:
-        log.info(f"Extraction already complete ({ck['total_fetched']} contacts). "
-                 f"Delete hubspot_dq.db or its checkpoint row to re-extract from scratch.")
-        return
+    if ck["extraction_complete"]:
+        if not limit_pages and not limit_contacts:
+            log.info(f"Extraction already complete ({ck['total_fetched']} contacts). "
+                     f"Delete hubspot_dq.db or its checkpoint row to re-extract from scratch.")
+            return
+        if limit_contacts and ck["total_fetched"] >= limit_contacts:
+            log.info(f"Extraction already complete with {ck['total_fetched']} contacts, "
+                     f"which already meets the requested --limit {limit_contacts}. "
+                     f"Nothing to fetch - skipping (no HubSpot connection needed).")
+            return
+        if limit_pages and not limit_contacts:
+            log.info(f"Extraction already complete ({ck['total_fetched']} contacts). "
+                     f"--max-pages only applies to a fresh/incomplete extraction - "
+                     f"nothing to do (no HubSpot connection needed).")
+            return
 
     client = HubSpotClient()
 
@@ -79,7 +90,6 @@ def run(limit_pages=None, limit_contacts=None):
 
     try:
         while True:
-            page_start = time.time()
             try:
                 page = client.list_contacts_page(PROPERTIES, after=after, limit=PAGE_SIZE)
             except Exception as e:
@@ -98,7 +108,7 @@ def run(limit_pages=None, limit_contacts=None):
             pages_done += 1
 
             elapsed = time.time() - run_start
-            rate = total_this_run = None
+            rate = None
             contacts_this_run = total - ck["total_fetched"]
             if elapsed > 0 and contacts_this_run > 0:
                 rate = contacts_this_run / elapsed  # contacts/sec, this run only

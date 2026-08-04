@@ -1,0 +1,2 @@
+group_id,criterion,confidence_score,contact_ids,recommended_primary_id,evidence
+1,exact_full_name,97.0,"[""8018"", ""13573""]",8018,"{""firstname"": ""Benjamin"", ""lastname"": ""Rusiloski"", ""domain"": ""delval.edu""}"
